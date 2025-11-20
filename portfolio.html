@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0b1034;
+      color: #e0e6ff;
+      line-height: 1.5;
+      min-height: 100vh;
+      scroll-behavior: smooth;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background: #5843e4;
+      padding: 0.65rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      color: white;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #462fc3;
+    }
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 0 5rem;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0 2rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.7rem;
+      color: #5843e4;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    nav ul li a {
+      color: #b0bbe8;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color: #5843e4;
+      font-weight: 700;
+    }
+    .intro {
+      margin-top: 4rem;
+      max-width: 600px;
+      padding-bottom: 4rem;
+    }
+    .intro small {
+      font-weight: 500;
+      opacity: 0.7;
+    }
+    .intro h1 {
+      font-size: 2.8rem;
+      color: white;
+      margin: 0.4rem 0 1rem;
+      line-height: 1.2;
+    }
+    .intro h1 span {
+      color: #5843e4;
+    }
+    .btn-primary {
+      margin-top: 1rem;
+      display: inline-block;
+    }
+    .about-section {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .about-img-wrapper {
+      flex: 1 1 250px;
+      border: 6px solid #3843e9;
+      padding: 6px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0a0d2b 30%, #1a1d59 100%);
+      max-width: 300px;
+    }
+    .about-img-wrapper img {
+      border-radius: 8px;
+    }
+    .about-text {
+      flex: 2 1 350px;
+    }
+    .about-text p {
+      font-weight: 400;
+      color: #aaadd7;
+      margin-bottom: 1.5rem;
+    }
+    .about-text .btn-group {
+      display: flex;
+      gap: 1rem;
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid #5843e4;
+      color: #5843e4;
+      padding: 0.55rem 1.3rem;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      background: #5843e4;
+      color: white;
+    }
+    .portfolio-section {
+      margin-bottom: 4rem;
+    }
+    .portfolio-tabs {
+      display: flex;
+      gap: 3rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .portfolio-tabs span {
+      color: #6671e4aa;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.15rem;
+      transition: color 0.3s ease;
+    }
+    .portfolio-tabs span.active, .portfolio-tabs span:hover {
+      color: #5843e4;
+      border-bottom: 2px solid #5843e4;
+    }
+    .project-card {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      align-items: center;
+      border-radius: 12px;
+    }
+    .project-img-wrapper {
+      flex: 1 1 300px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgb(88 67 228 / 0.35);
+      background: #12183f;
+    }
+    .project-details {
+      flex: 2 1 400px;
+      color: #b2b4d4;
+    }
+    .project-details h3 {
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.7rem;
+    }
+    .project-details p {
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+      line-height: 1.4;
+      color: #aaadd7;
+    }
+    .project-details a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #5843e4;
+      text-decoration: underline;
+    }
+    .project-details a:hover {
+      color: #7a66ff;
+    }
+
+    .portfolio-cta {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+ 
+
+    .experience-section {
+      max-width: 700px;
+      margin: 0 auto 4rem;
+      text-align: center;
+    }
+    .experience-logos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    .experience-logos img {
+      width: 50px;
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+    }
+    .experience-logos img:hover {
+      opacity: 1;
+    }
+
+    .contact-section {
+      background: #0c1031;
+      padding: 3rem 2rem;
+      color: white;
+      border-radius: 16px;
+      max-width: 900px;
+      margin: 0 auto 4rem;
+      box-shadow: 0 12px 36px rgb(88 67 228 / 0.3);
+    }
+    .contact-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+    .contact-info {
+      flex: 1 1 350px;
+      font-size: 0.9rem;
+      color: #b2b4d4;
+    }
+    .contact-info h4 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #5843e4;
+    }
+    .contact-info p {
+      margin-bottom: 0.6rem;
+      color: #d3d7fa;
+    }
+    .contact-info p strong {
+      color: #c9c9ff;
+    }
+    form {
+      flex: 1 1 350px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      color: #bbbfff;
+    }
+    form label {
+      font-weight: 500;
+      color: #bfc3ff;
+      font-size: 0.9rem;
+    }
+    form input,
+    form textarea {
+      background: #151a4b;
+      border: 1.5px solid #5843e4;
+      border-radius: 8px;
+      color: white;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+    }
+    form input:focus,
+    form textarea:focus {
+      outline: none;
+      border-color: #7a66ff;
+    }
+    form textarea {
+      min-height: 100px;
+    }
+    form button {
+      align-self: flex-start;
+      padding: 0.8rem 2rem;
+      font-weight: 700;
+    }
+
+    footer {
+      background: #070b2a;
+      padding: 2rem 0;
+      text-align: center;
+      color: #727bf2;
+      font-size: 0.8rem;
+    }
+    .footer-social {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .footer-social a {
+      color: #7a66ff;
+      font-size: 1.25rem;
+      transition: color 0.3s ease;
+    }
+    .footer-social a:hover {
+      color: #b9b7ff;
+    }
+
+    
+    @media (max-width: 768px) {
+      .about-section {
+        flex-direction: column;
+        align-items: center;
+      }
+      .about-text {
+        text-align: center;
+      }
+      .project-card {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Vaishali</div>
+    <nav>
+      <ul>
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">About Me</a></li>
+        <li><a href="#">Portfolio</a></li>
+       
+        <li><a href="#">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+  
+    <section class="intro" id="home">
+      <small>I'm a</small>
+      <h1>
+        IT Student<br />
+       
+      </h1>
+      
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-img-wrapper">
+        <img src="image.webp" alt="Profile Picture" />
+      </div>
+      <div class="about-text">
+        <p>
+         I am a dedicated and enthusiastic 3rd-year Information Technology student, passionate about learning new technologies and solving real-world problems through innovative solutions. With a strong foundation in programming, web development, and database management, I enjoy turning ideas into functional and user-friendly applications.
+
+My academic journey has helped me develop skills in critical thinking, teamwork, and project management. I love exploring emerging areas in tech, including AI, cybersecurity, and cloud computing, and I continuously work on improving my technical expertise through projects and internships.
+
+I believe that technology can make a positive impact on people’s lives, and I am committed to growing as an IT professional while contributing to meaningful digital solutions.
+        </p>
+        <div class="btn-group">
+          <button onclick="window.loc8ation.href='#'">Hire Me</button>
+          <button class="btn-secondary" onclick="window.location.href='#'">Resume</button>
+        </div>
+      </div>
+    </section>
+
+   
+
+
+    <!-- Experience Section -->
+    <section class="experience-section" id="experience">
+      <h3>Experience</h3>
+      <div class="experience-logos">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original.svg" alt="AWS" title="AWS" />
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" alt="CSS3" title="CSS3" />
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="ReactJS" title="ReactJS" />
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" alt="HTML5" title="HTML5" />
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java" title="Java" />
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript" />
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" alt="NodeJS" title="NodeJS" />
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" title="Python" />
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+      <div class="contact-inner">
+        <div class="contact-info">
+          <h4>Drop Me a Message</h4>
+          <p>Feel free to reach out for projects or just a friendly hello. I'll try my best to get back to you!</p>
+          <p><strong>Email:</strong> en23it301105@medicaps.ac.initial-scalea
+          <p><strong>Phone:</strong> +91 8109652603</p>
+          <p><strong>Address:</strong> LN City indore</p>
+        </div>
+        <form>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Vaishali Portfolio © 2025 | All Rights Reserved.
+    <div class="footer-social" aria-label="Social media links">
+      <a href="#" aria-label="Facebook" title="Facebook">🔵</a>
+      <a href="#" aria-label="Twitter" title="Twitter">🐦</a>
+      <a href="#" aria-label="LinkedIn" title="LinkedIn">🔗</a>
+      <a href="#" aria-label="GitHub" title="GitHub">🐙</a>
+    </div>
+  </footer>
+</body>
+</html>
